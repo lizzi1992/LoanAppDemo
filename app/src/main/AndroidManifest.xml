@@ -21,6 +21,22 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 贷款产品列表页（联调合并前可改回 exported="false"） -->
+        <activity
+            android:name=".product.LoanProductActivity"
+            android:exported="true" />
+
+        <!-- 贷款产品详情页 -->
+        <activity
+            android:name=".product.ProductDetailActivity"
+            android:exported="false" />
+
+        <!-- 借款申请表单页 -->
+        <activity
+            android:name=".product.LoanApplyActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
