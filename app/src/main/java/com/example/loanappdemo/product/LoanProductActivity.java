@@ -27,8 +27,8 @@ public class LoanProductActivity extends AppCompatActivity {
     private static final String TAG_PERF = "PERF_TEST";
 
     // TODO: 待与王悦涵对齐登录态 SharedPreferences 文件名与 key
-    private static final String PREFS_NAME = "loan_user_prefs";
-    private static final String KEY_USER_ID = "user_id";
+    private static final String PREFS_NAME = "user_info";
+    private static final String KEY_USER_ID = "current_user_id";
     private static final String FALLBACK_USER_ID = "U_DEMO_001";
 
     private ProductDao productDao;
