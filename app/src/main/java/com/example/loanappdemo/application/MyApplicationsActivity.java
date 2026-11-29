@@ -1,6 +1,8 @@
 
 package com.example.loanappdemo.application;
 
+import android.content.Intent;
+
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -181,13 +183,22 @@ public class MyApplicationsActivity extends AppCompatActivity {
         detailButton.setLayoutParams(buttonParams);
 
         // 暂时验证能否获取正确的申请编号
-        detailButton.setOnClickListener(v ->
-                Toast.makeText(
-                        this,
-                        "申请编号：" + application.getApplyId(),
-                        Toast.LENGTH_SHORT
-                ).show()
-        );
+        detailButton.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    this,
+                    ApplicationDetailActivity.class
+            );
+
+            intent.putExtra("userId", userId);
+
+            intent.putExtra(
+                    "applyId",
+                    application.getApplyId()
+            );
+
+            startActivity(intent);
+        });
 
         card.addView(detailButton);
         applicationContainer.addView(card);
