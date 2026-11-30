@@ -1,6 +1,7 @@
 
 package com.example.loanappdemo.application;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
@@ -287,20 +288,31 @@ public class ApplicationDetailActivity extends AppCompatActivity {
                 break;
         }
 
-        // 补充资料按钮：下一阶段实现页面跳转
-        btnSupplement.setOnClickListener(v ->
+        btnSupplement.setOnClickListener(v -> {
 
-                Toast.makeText(this,
-                        "补充资料功能待开发",
-                        Toast.LENGTH_SHORT).show()
-        );
+            Intent intent = new Intent(
+                    this,
+                    SupplementActivity.class
+            );
+
+            intent.putExtra("userId", userId);
+            intent.putExtra("applyId", applyId);
+
+            startActivity(intent);
+        });
 
         // 查看合同按钮：后续实现页面跳转
-        btnContract.setOnClickListener(v ->
+        btnContract.setOnClickListener(v -> {
 
-                Toast.makeText(this,
-                        "合同查询功能待开发",
-                        Toast.LENGTH_SHORT).show()
-        );
+            Intent intent = new Intent(
+                    this,
+                    ContractActivity.class
+            );
+
+            intent.putExtra("userId", userId);
+            intent.putExtra("applyId", applyId);
+
+            startActivity(intent);
+        });
     }
 }

@@ -27,6 +27,12 @@
         <activity
             android:name=".application.ApplicationDetailActivity"
             android:exported="false" />
+        <activity
+            android:name=".application.SupplementActivity"
+            android:exported="false" />
+        <activity
+            android:name=".application.ContractActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
