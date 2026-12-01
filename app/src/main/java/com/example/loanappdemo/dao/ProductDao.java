@@ -15,6 +15,52 @@ public class ProductDao {
         this.dbHelper = new DatabaseHelper(context);
     }
 
+    // 根据产品ID查询产品详情
+    public LoanProduct getProductById(String productId) {
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        Cursor cursor = db.query(
+                DatabaseHelper.TABLE_PRODUCT,
+                null,
+                "product_id=?",
+                new String[]{productId},
+                null, null, null
+        );
+
+        LoanProduct p = null;
+
+        if (cursor.moveToFirst()) {
+
+            p = new LoanProduct();
+
+            p.setProductId(cursor.getString(
+                    cursor.getColumnIndexOrThrow("product_id")));
+
+            p.setProductName(cursor.getString(
+                    cursor.getColumnIndexOrThrow("product_name")));
+
+            p.setMinAmount(cursor.getDouble(
+                    cursor.getColumnIndexOrThrow("min_amount")));
+
+            p.setMaxAmount(cursor.getDouble(
+                    cursor.getColumnIndexOrThrow("max_amount")));
+
+            p.setInterestRate(cursor.getDouble(
+                    cursor.getColumnIndexOrThrow("interest_rate")));
+
+            p.setTerm(cursor.getInt(
+                    cursor.getColumnIndexOrThrow("term")));
+
+            p.setStatus(cursor.getInt(
+                    cursor.getColumnIndexOrThrow("status")));
+        }
+
+        cursor.close();
+        db.close();
+
+        return p;
+    }
     // 获取所有上架产品（给高同学列表页用）
     public List<LoanProduct> getAvailableProducts() {
         List<LoanProduct> list = new ArrayList<>();
