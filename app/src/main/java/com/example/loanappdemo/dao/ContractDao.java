@@ -27,6 +27,10 @@ public class ContractDao {
         db.close();
         return rowId!=-1;
     }
+    // 统一合同新增接口名称，兼容原有测试
+    public boolean addContract(Contract contract) {
+        return AddContract(contract);
+    }
     //根据applyId查合同
     public Contract getContractByApplyId(String applyId){
         SQLiteDatabase db=dbHelper.getReadableDatabase();
@@ -56,5 +60,15 @@ public class ContractDao {
         int rows = db.update(DatabaseHelper.TABLE_CONTRACT, values, "contract_id = ? AND status = 0", new String[]{contractId});
         db.close();
         return rows > 0;
+    }
+    // 确认签约，自动记录当前签约时间
+    public boolean signContract(String contractId) {
+
+        String signTime = new java.text.SimpleDateFormat(
+                "yyyy-MM-dd HH:mm:ss",
+                java.util.Locale.CHINA
+        ).format(new java.util.Date());
+
+        return signContract(contractId, signTime);
     }
 }
