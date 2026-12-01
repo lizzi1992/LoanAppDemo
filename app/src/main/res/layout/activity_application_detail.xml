@@ -161,6 +161,12 @@
             android:text="补充申请资料"
             android:visibility="gone"
             android:layout_marginTop="20dp" />
+        <Button
+            android:id="@+id/btnViewSupplement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="查看已提交的补充资料" />
 
         <Button
             android:id="@+id/btnContract"

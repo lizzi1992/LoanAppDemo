@@ -1,6 +1,8 @@
-
 package com.example.loanappdemo.application;
 
+import androidx.appcompat.app.AlertDialog;
+import com.example.loanappdemo.dao.SupplementDao;
+import com.example.loanappdemo.model.Supplement;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -16,7 +18,6 @@ import com.example.loanappdemo.R;
 import com.example.loanappdemo.dao.ApplicationDao;
 import com.example.loanappdemo.model.LoanApplication;
 
-import java.util.List;
 import java.util.Locale;
 
 public class ApplicationDetailActivity extends AppCompatActivity {
@@ -64,6 +65,9 @@ public class ApplicationDetailActivity extends AppCompatActivity {
             finish();
             return;
         }
+        // 查看已提交的补充资料
+        findViewById(R.id.btnViewSupplement)
+                .setOnClickListener(v -> showSupplement());
     }
 
     @Override
@@ -105,30 +109,26 @@ public class ApplicationDetailActivity extends AppCompatActivity {
 
         try {
 
-            List<LoanApplication> applications =
-                    applicationDao.getApplicationsByUserId(userId);
+            // 调用新增的正式DAO接口查询申请详情
+            LoanApplication targetApplication =
+                    applicationDao.getApplicationById(applyId);
 
-            LoanApplication targetApplication = null;
-
-            // 遍历当前用户的全部申请
-            if (applications != null) {
-
-                for (LoanApplication app : applications) {
-
-                    // 匹配指定申请编号
-                    if (applyId.equals(app.getApplyId())) {
-
-                        targetApplication = app;
-                        break;
-                    }
-                }
-            }
-
-            // 没有找到对应申请
+            // 检查是否找到对应申请
             if (targetApplication == null) {
 
                 Toast.makeText(this,
                         "未找到对应的借款申请",
+                        Toast.LENGTH_SHORT).show();
+
+                finish();
+                return;
+            }
+
+            // 校验申请是否属于当前登录用户
+            if (!userId.equals(targetApplication.getUserId())) {
+
+                Toast.makeText(this,
+                        "无权查看该借款申请",
                         Toast.LENGTH_SHORT).show();
 
                 finish();
@@ -143,7 +143,8 @@ public class ApplicationDetailActivity extends AppCompatActivity {
 
         } catch (Exception e) {
 
-            Log.e("APP_DETAIL", "申请详情查询失败", e);
+            Log.e("APP_DETAIL",
+                    "申请详情查询失败", e);
 
             Toast.makeText(this,
                     "申请详情加载失败",
@@ -288,6 +289,7 @@ public class ApplicationDetailActivity extends AppCompatActivity {
                 break;
         }
 
+        // 补充资料页面跳转
         btnSupplement.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -301,7 +303,7 @@ public class ApplicationDetailActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // 查看合同按钮：后续实现页面跳转
+        // 查看合同页面跳转
         btnContract.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -314,5 +316,68 @@ public class ApplicationDetailActivity extends AppCompatActivity {
 
             startActivity(intent);
         });
+    }
+    // 查看已经提交成功的补充资料
+    private void showSupplement() {
+
+        try {
+
+            LoanApplication app =
+                    applicationDao.getApplicationById(applyId);
+
+            if (app == null
+                    || userId == null
+                    || !userId.equals(app.getUserId())) {
+
+                Toast.makeText(
+                        this,
+                        "申请不存在或无权访问",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+                return;
+            }
+
+            SupplementDao supplementDao =
+                    new SupplementDao(this);
+
+            Supplement supplement =
+                    supplementDao.getLatestSupplement(
+                            applyId,
+                            userId
+                    );
+
+            if (supplement == null) {
+
+                Toast.makeText(
+                        this,
+                        "暂无已提交的补充资料",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+                return;
+            }
+
+            new AlertDialog.Builder(this)
+                    .setTitle("已提交的补充资料")
+                    .setMessage(
+                            "提交时间：" +
+                                    supplement.getSubmitTime() +
+                                    "\n\n补充内容：\n" +
+                                    supplement.getContent()
+                    )
+                    .setPositiveButton("关闭", null)
+                    .show();
+
+        } catch (Exception e) {
+
+            Log.e("APP_DETAIL", "查询补充资料失败", e);
+
+            Toast.makeText(
+                    this,
+                    "查询补充资料失败",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
     }
 }
