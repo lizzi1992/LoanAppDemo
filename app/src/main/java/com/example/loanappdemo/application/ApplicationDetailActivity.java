@@ -43,7 +43,6 @@ public class ApplicationDetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_application_detail);
-
         // 1. 绑定界面控件
         initViews();
 
@@ -78,6 +77,7 @@ public class ApplicationDetailActivity extends AppCompatActivity {
             loadApplicationDetail();
         }
     }
+
 
     // 初始化界面控件
     private void initViews() {
@@ -305,7 +305,6 @@ public class ApplicationDetailActivity extends AppCompatActivity {
 
         // 查看合同页面跳转
         btnContract.setOnClickListener(v -> {
-
             Intent intent = new Intent(
                     this,
                     ContractActivity.class
@@ -313,7 +312,6 @@ public class ApplicationDetailActivity extends AppCompatActivity {
 
             intent.putExtra("userId", userId);
             intent.putExtra("applyId", applyId);
-
             startActivity(intent);
         });
     }

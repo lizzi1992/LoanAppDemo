@@ -340,7 +340,6 @@ public class SupplementActivity extends AppCompatActivity {
                     supplementDao.addSupplement(
                             supplement
                     );
-
             if (!saved) {
 
                 Toast.makeText(

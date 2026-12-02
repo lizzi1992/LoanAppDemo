@@ -1,4 +1,3 @@
-
 package com.example.loanappdemo.application;
 
 import android.graphics.Color;
@@ -50,6 +49,7 @@ public class ContractActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_contract);
 
+
         // 1. 初始化界面控件
         initViews();
 
@@ -82,6 +82,7 @@ public class ContractActivity extends AppCompatActivity {
             loadContract();
         }
     }
+
 
     // 初始化界面控件
     private void initViews() {
@@ -342,6 +343,8 @@ public class ContractActivity extends AppCompatActivity {
     // 调用数据库签约接口
     private void signContract() {
 
+
+
         btnSign.setEnabled(false);
 
         try {
@@ -385,7 +388,7 @@ public class ContractActivity extends AppCompatActivity {
                     Locale.getDefault()
             ).format(new Date());
 
-            // 调用李同学提供的签约接口
+            // 调用签约接口
             boolean success = contractDao.signContract(
                     latestContract.getContractId(),
                     signTime
@@ -394,6 +397,7 @@ public class ContractActivity extends AppCompatActivity {
             Log.d(TAG, "模拟签约结果：" + success);
 
             if (success) {
+
 
                 Toast.makeText(this,
                         "模拟签约成功",
@@ -416,8 +420,9 @@ public class ContractActivity extends AppCompatActivity {
 
         } finally {
 
-            // 无论结果如何，重新读取数据库
+            // 重新读取数据库并刷新页面
             loadContract();
+
         }
     }
 }

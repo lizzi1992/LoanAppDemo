@@ -1,8 +1,6 @@
-
 package com.example.loanappdemo.application;
 
 import android.content.Intent;
-
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -33,9 +31,7 @@ public class MyApplicationsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_my_applications);
 
         // 绑定XML布局中的控件
-        applicationContainer =
-                findViewById(R.id.applicationContainer);
-
+        applicationContainer = findViewById(R.id.applicationContainer);
         tvEmpty = findViewById(R.id.tvEmpty);
 
         // 初始化数据访问对象
@@ -85,16 +81,12 @@ public class MyApplicationsActivity extends AppCompatActivity {
 
         } catch (Exception e) {
             applicationContainer.removeAllViews();
-
             tvEmpty.setText("申请记录加载失败");
             tvEmpty.setVisibility(View.VISIBLE);
-
             Toast.makeText(this,
                     "数据库查询失败",
                     Toast.LENGTH_SHORT).show();
-
-            android.util.Log.e("ApplicationList",
-                    "查询申请失败", e);
+            android.util.Log.e("ApplicationList", "查询申请失败", e);
         }
     }
 
@@ -109,18 +101,12 @@ public class MyApplicationsActivity extends AppCompatActivity {
         LinearLayout.LayoutParams cardParams =
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
         cardParams.bottomMargin = dp(16);
         card.setLayoutParams(cardParams);
 
         // 卡片标题
-        TextView title = createText(
-                "借款申请",
-                18,
-                "#222222"
-        );
+        TextView title = createText("借款申请", 18, "#222222");
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         card.addView(title);
 
@@ -128,34 +114,24 @@ public class MyApplicationsActivity extends AppCompatActivity {
         TextView amount = createText(
                 String.format(Locale.CHINA,
                         "¥%,.2f", application.getApplyAmount()),
-                30,
-                "#222222"
-        );
+                30, "#222222");
         amount.setTypeface(null, android.graphics.Typeface.BOLD);
         card.addView(amount);
 
         // 借款期限
         card.addView(createText(
                 "借款期限：" + application.getApplyTerm() + "个月",
-                15,
-                "#666666"
-        ));
+                15, "#666666"));
 
         // 申请时间
         card.addView(createText(
                 "申请时间：" + application.getApplyTime(),
-                15,
-                "#666666"
-        ));
+                15, "#666666"));
 
         // 审批状态
         String status = application.getStatus();
-
         TextView statusView = createText(
-                "审批状态：" + status,
-                15,
-                "#666666"
-        );
+                "审批状态：" + status, 15, "#666666");
 
         if ("已通过".equals(status)) {
             statusView.setTextColor(Color.parseColor("#16803C"));
@@ -166,7 +142,6 @@ public class MyApplicationsActivity extends AppCompatActivity {
         } else if ("退回补充".equals(status)) {
             statusView.setTextColor(Color.parseColor("#E67E22"));
         }
-
         card.addView(statusView);
 
         // 查看详情按钮
@@ -176,27 +151,15 @@ public class MyApplicationsActivity extends AppCompatActivity {
         LinearLayout.LayoutParams buttonParams =
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
         buttonParams.topMargin = dp(16);
         detailButton.setLayoutParams(buttonParams);
 
-        // 暂时验证能否获取正确的申请编号
+        // 跳转至申请详情页面
         detailButton.setOnClickListener(v -> {
-
-            Intent intent = new Intent(
-                    this,
-                    ApplicationDetailActivity.class
-            );
-
+            Intent intent = new Intent(this, ApplicationDetailActivity.class);
             intent.putExtra("userId", userId);
-
-            intent.putExtra(
-                    "applyId",
-                    application.getApplyId()
-            );
-
+            intent.putExtra("applyId", application.getApplyId());
             startActivity(intent);
         });
 
@@ -205,12 +168,8 @@ public class MyApplicationsActivity extends AppCompatActivity {
     }
 
     // 封装文本控件创建方法
-    private TextView createText(String content,
-                                int textSize,
-                                String color) {
-
+    private TextView createText(String content, int textSize, String color) {
         TextView textView = new TextView(this);
-
         textView.setText(content);
         textView.setTextSize(textSize);
         textView.setTextColor(Color.parseColor(color));
@@ -218,18 +177,14 @@ public class MyApplicationsActivity extends AppCompatActivity {
         LinearLayout.LayoutParams params =
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
         params.topMargin = dp(10);
         textView.setLayoutParams(params);
-
         return textView;
     }
 
     // 将dp转换为像素
     private int dp(int value) {
-        return Math.round(value *
-                getResources().getDisplayMetrics().density);
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 }
